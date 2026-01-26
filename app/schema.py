@@ -1,40 +1,21 @@
 import datetime
 from decimal import Decimal
 from typing import Optional
-from pydantic import BaseModel, field_validator, Field
+from pydantic import BaseModel, Field
 
 
 class IdResponse(BaseModel):
     id: int
 
 
-class BaseAdvertRequest(BaseModel):
-    title: str
-    description: str
-    price: Optional[Decimal] = Field(ge=0, max_digits=10, decimal_places=2,
-                           description='Price must be a decimal number greater than 0, 2 digits after the decimal point')
-    author: str
-
-    @field_validator('title')
-    @classmethod
-    def secure_title(cls, value: str):
-        if len(value) > 150:
-            raise ValueError('Title is too long')
-        return value
-    
-    @field_validator('description')
-    @classmethod
-    def secure_description(cls, value: str):
-        if len(value) > 500:
-            raise ValueError('Description is too long')
-        return value
+class CreateAdvertRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=150)
+    description: str = Field(min_length=1, max_length=500)
+    price: Decimal = Field(ge=0.01, max_digits=10, decimal_places=2)
+    author: str = Field(min_length=1, max_length=80)
 
 
-class CreateArvertRequest(BaseAdvertRequest):
-    pass
-
-
-class GetAdvertResponse(BaseModel):
+class BaseAdvertResponse(BaseModel):
     id: int
     title: str
     description: str
@@ -42,13 +23,20 @@ class GetAdvertResponse(BaseModel):
     author: str
     date_create: datetime.datetime
 
+class GetAdvertResponse(BaseAdvertResponse):
+    pass
+
 
 class SearchAdvertResponse(BaseModel):
-    adverts: list[int]
+    adverts: list[dict]
 
 
-class UpdateArvertRequest(BaseAdvertRequest):
-    title: str | None = None
-    description: str | None = None
-    price: Decimal | None = None
-    author: str | None = None
+class UpdateAdvertRequest(BaseModel):
+    title: Optional[str] = Field(None, min_length=1, max_length=150)
+    description: Optional[str] = Field(None, min_length=1, max_length=500)
+    price: Optional[Decimal] = Field(None, ge=0.01, max_digits=10, decimal_places=2)
+    author: Optional[str] = Field(None, min_length=1, max_length=80) 
+
+
+class UpdateAdvertResponse(BaseAdvertResponse):
+    pass

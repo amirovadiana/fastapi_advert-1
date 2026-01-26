@@ -25,13 +25,21 @@ response = requests.post('http://localhost:8000/advertisement/',
                             'author': 'Malinin Grigoriy'
                         })
 
-# response = requests.post('http://localhost:8000/advertisement/',
-#                         json={
-#                             'title': 'headphones',
-#                             'description': 'Wireless Bluetooth headphones for sale',
-#                             'price': '14299.90',
-#                             'author': 'Kruglova Irina'
-#                         })
+response = requests.post('http://localhost:8000/advertisement/',
+                        json={
+                            'title': 'Headphones',
+                            'description': 'Wireless Bluetooth headphones for sale',
+                            'price': '14299.90',
+                            'author': 'Kruglova Irina'
+                        })
+
+response = requests.post('http://localhost:8000/advertisement',
+                        json={
+                            'title': 'Selling an antique bookcase',
+                            'description': 'A great antique cabinet in a stained glass style',
+                            'price': '350000.00',
+                            'author': 'Malinin Grigoriy'
+                        })
 
 # response = requests.post('http://localhost:8000/advertisement/',
 #                         json={
@@ -58,33 +66,58 @@ response = requests.post('http://localhost:8000/advertisement/',
 
 # response = requests.get('http://localhost:8000/advertisement/1')
 
+# response = requests.post('http://localhost:8000/advertisement/',
+#                         json={
+#                             'title': 'Computer table',
+#                             'description': 'Comfortable computer table',
+#                             'price': '14500.75',
+#                             'author': 'Seleznev Egor'
+#                         })
+
+# response = requests.delete('http://localhost:8000/advertisement/6')
+
+# response = requests.get('http://localhost:8000/advertisement/6')
+
 # response = requests.patch('http://localhost:8000/advertisement/1',
 #                         json={
-#                             'price': '12550.50',
+#                             'description': 'Chair',
+#                             'price': '11352.50',
 #                         })
 
-# response = requests.get('http://localhost:8000/advertisement/',
-#                         params={
-#                             'author': 'Malinin Grigoriy'
-#                         })
-
-# response = requests.post('http://localhost:8000/advertisement',
+# response = requests.patch('http://localhost:8000/advertisement/1',
 #                         json={
-#                             'title': 'Selling an antique bookcase',
-#                             'description': 'a great antique cabinet in a stained glass style',
+#                             'title': 'Sofa',
+#                             'description': 'Soft comfortable sofa',
+#                             'price': '42359.00',
+#                             'author': 'Saharova Elena'
+#                         })
+
+# response = requests.patch('http://localhost:8000/advertisement/1',
+#                         json={
+#                             'title': 'Exchange interesting books. We prioritize the following genres: detective stories, classic literature. Editions published no later than 2000 will be considered',
+#                             'description': '',
+#                             'price': '-20.50',
+#                             'author': 'The last name and first name of the author of the advertisement are indicated here'
+#                         })
+
+# response = requests.get('http://localhost:8000/advertisement/?author=Malinin')
+
+
+# response = requests.get('http://localhost:8000/advertisement/',
+#                         params={
+#                             'title': 'Selling',
+#                             'description': 'antique cabinet',
 #                             'price': '350000.00',
-#                             'author': 'Malinin Grigoriy'
+#                             'author': 'Malinin'
 #                         })
 
 # response = requests.get('http://localhost:8000/advertisement/',
 #                         params={
-#                             'title': 'Buy records',
-#                             'author': 'Malinin Grigoriy'
-#                         })
-
-# response = requests.delete('http://localhost:8000/advertisement/4')
-
-# response = requests.get('http://localhost:8000/advertisement/4')
+                            # 'title': 'Exchange interesting books. We prioritize the following genres: detective stories, classic literature. Editions published no later than 2000 will be considered',
+                            # 'description': '',
+                            # 'price': '-20.50',
+                            # 'author': 'The last name and first name of the author of the advertisement are indicated here'
+                        # })
 
 # response = requests.get('http://localhost:8000/advertisement/1')
 

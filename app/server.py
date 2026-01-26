@@ -1,13 +1,14 @@
 import crud
-from fastapi import FastAPI
+from decimal import Decimal
+from fastapi import FastAPI, Query
 from sqlalchemy import select
 from models import Advertisement
 from lifespan import lifespan
 from dependency import SessionDependency
 
 from schema import (
-    CreateArvertRequest, IdResponse, GetAdvertResponse,
-    SearchAdvertResponse, UpdateArvertRequest
+    CreateAdvertRequest, IdResponse, GetAdvertResponse,
+    SearchAdvertResponse, UpdateAdvertRequest, UpdateAdvertResponse
 )
 
 
@@ -20,7 +21,7 @@ app = FastAPI(
 
 
 @app.post('/advertisement', response_model=IdResponse)
-async def create_advert(session: SessionDependency, item: CreateArvertRequest):
+async def create_advert(session: SessionDependency, item: CreateAdvertRequest):
     
     advert = Advertisement(
         title = item.title,
@@ -40,27 +41,35 @@ async def get_advert(session: SessionDependency, advertisement_id: int):
 
 
 @app.get('/advertisement', response_model=SearchAdvertResponse)
-async def search_advert(session: SessionDependency, title: str = None, author: str = None):
-
+async def search_advert(session: SessionDependency,
+                        title: str = Query(None, min_length=1, max_length=150),
+                        description: str = Query(None, min_length=1, max_length=500),
+                        price: Decimal = Query(None, ge=0.01, max_digits=10, decimal_places=2),
+                        author: str = Query(None, min_length=1, max_length=80)):
+    
     query = select(Advertisement)
-    if title is None:
-        query = query.where(Advertisement.author == author)
-    else:
-        query = query.where(Advertisement.title == title)
-    query = query.limit(100)
-    adverts = await session.scalars(query)
-    return {'adverts': [advert.id for advert in adverts]}
+    if title:
+        query = query.where(Advertisement.title.ilike(f"%{title}%"))
+    if description:
+        query = query.where(Advertisement.description.ilike(f"%{description}%"))
+    if author:
+        query = query.where(Advertisement.author.ilike(f"%{author}%"))
+    if price:
+        query = query.where(Advertisement.price == price)
+
+    adverts = await session.scalars(query.limit(100))
+    return  {"adverts": [advert.dict for advert in adverts]}
 
 
-@app.patch('/advertisement/{advertisement_id}', response_model=IdResponse)
-async def search_advert(session: SessionDependency, advertisement_id: int, item: UpdateArvertRequest):
+@app.patch('/advertisement/{advertisement_id}', response_model=UpdateAdvertResponse)
+async def update_advert(session: SessionDependency, advertisement_id: int, item: UpdateAdvertRequest):
 
+    advert_dict = item.model_dump(exclude_unset=True)
     advert = await crud.get_advert_by_id(session, Advertisement, advertisement_id)
-    update_payload = item.model_dump(exclude_unset=True)
-    for key, value in update_payload.items():
+    for key, value in advert_dict.items():
         setattr(advert, key, value)
-    await crud.add_advert(session, advert)
-    return {'id': advertisement_id}
+    await crud.update_advert(session, advert)
+    return advert.dict
 
 
 @app.delete('/advertisement/{advertisement_id}', response_model=IdResponse)

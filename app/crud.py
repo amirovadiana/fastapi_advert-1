@@ -17,6 +17,11 @@ async def add_advert(session: AsyncSession, element: ORM_OBJ):
         await session.commit()
     except IntegrityError as err:
         raise HTTPException(409, 'Advertisement already exists')
+    
+
+async def update_advert(session: AsyncSession, element: ORM_OBJ):
+    await session.commit()
+    await session.refresh(element)
 
 
 async def delete_advert(session: AsyncSession, element: ORM_OBJ):

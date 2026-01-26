@@ -23,8 +23,8 @@ class Advertisement(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     title: Mapped[str] = mapped_column(String, index=True)
     description: Mapped[str] = mapped_column(String)
-    price: Mapped[Decimal] = mapped_column(DECIMAL)
-    author: Mapped[str] = mapped_column(String)
+    price: Mapped[Decimal] = mapped_column(DECIMAL, nullable=False, index=True)
+    author: Mapped[str] = mapped_column(String, nullable=False, index=True)
     date_create: Mapped[datetime.datetime] = mapped_column(
         DateTime,
         server_default=func.now(),
