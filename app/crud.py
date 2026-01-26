@@ -19,7 +19,7 @@ async def add_advert(session: AsyncSession, element: ORM_OBJ):
         raise HTTPException(409, 'Advertisement already exists')
     
 
-async def update_advert(session: AsyncSession, element: ORM_OBJ):
+async def update_advert_in_db(session: AsyncSession, element: ORM_OBJ):
     await session.commit()
     await session.refresh(element)
 

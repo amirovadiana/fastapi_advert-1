@@ -68,7 +68,7 @@ async def update_advert(session: SessionDependency, advertisement_id: int, item:
     advert = await crud.get_advert_by_id(session, Advertisement, advertisement_id)
     for key, value in advert_dict.items():
         setattr(advert, key, value)
-    await crud.update_advert(session, advert)
+    await crud.update_advert_in_db(session, advert)
     return advert.dict
 
 
